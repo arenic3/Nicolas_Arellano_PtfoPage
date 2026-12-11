@@ -26,7 +26,7 @@ html {
 }
 
 body {
-  font-family: "SF Mono", SFMono-Regular, ui-monospace, Menlo, Monaco, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace;
+  font-family: "Powerline Symbols", "DejaVu Sans Mono for Powerline", "SF Mono", SFMono-Regular, ui-monospace, Menlo, Monaco, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace;
   background: #000000;
   color: var(--text);
   margin: 0;
@@ -41,6 +41,8 @@ body {
 }
 
 .terminal {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 960px;
   min-height: 100vh;
@@ -260,7 +262,7 @@ body {
 
 .ascii-art {
   color: var(--muted);
-  font-family: "DejaVu Sans Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  font-family: "Powerline Symbols", "DejaVu Sans Mono for Powerline", "DejaVu Sans Mono", Menlo, Consolas, "Liberation Mono", monospace;
   font-size: 0.8rem;
   line-height: 1.2;
   margin: 0;
@@ -424,6 +426,78 @@ h1 {
 
 .project-img:hover img {
   filter: grayscale(0);
+}
+
+.subpage-header {
+  margin-bottom: 1.5rem;
+}
+
+.subpage-header h1 {
+  margin: 0.25rem 0 0.5rem;
+}
+
+.subpage-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+}
+
+.subpage-nav a {
+  color: var(--blue);
+}
+
+.subpage-nav a:hover {
+  color: var(--text-bright);
+}
+
+.subsection {
+  margin: 1rem 0 1.25rem;
+}
+
+.subsection h4 {
+  font-size: 0.95rem;
+  color: var(--cyan);
+  margin: 0 0 0.35rem;
+  font-weight: 600;
+}
+
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.media-container {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--bg-light);
+}
+
+.media-container img,
+.media-container video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.media-placeholder {
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+  border: 1px dashed var(--border);
+  border-radius: 4px;
+  opacity: 0.75;
 }
 
 .sys-msg {
@@ -748,29 +822,17 @@ a {
   }
 }
 
-#glitch-margin,
-#glitch-column {
+#moire-canvas {
   position: fixed;
   inset: 0;
   width: 100vw;
   height: 100vh;
   pointer-events: none;
-  image-rendering: pixelated;
-}
-
-#glitch-margin {
-  z-index: 1;
-}
-
-#glitch-column {
-  z-index: 2;
-  opacity: 0.45;
-  filter: blur(2.5px);
+  z-index: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #glitch-margin,
-  #glitch-column {
+  #moire-canvas {
     display: none;
   }
 }
