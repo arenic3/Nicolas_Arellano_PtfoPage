@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Perfect DOS VGA 437";
+  src: url("Perfect DOS VGA 437.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --bg: #000000;
   --bg-light: #000000;
@@ -10,7 +18,7 @@
   --yellow: #ffffff;
   --cyan: #ffffff;
   --magenta: #ffffff;
-  font-size: clamp(14px, 1.1vw, 17px);
+  font-size: clamp(17px, 1.1vw, 17px);
 }
 
 *,
@@ -26,7 +34,7 @@ html {
 }
 
 body {
-  font-family: "Powerline Symbols", "DejaVu Sans Mono for Powerline", "SF Mono", SFMono-Regular, ui-monospace, Menlo, Monaco, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace;
+  font-family: "Perfect DOS VGA 437", "Powerline Symbols", "DejaVu Sans Mono for Powerline", "SF Mono", SFMono-Regular, ui-monospace, Menlo, Monaco, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace;
   background: #000000;
   color: var(--text);
   margin: 0;
@@ -60,7 +68,7 @@ body {
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: 1.5rem 2rem;
+  padding: 1.5rem 2rem 0.5rem;
   overflow-y: auto;
   overflow-x: hidden;
   max-width: 100%;
@@ -592,7 +600,9 @@ h1 {
   display: flex;
   justify-content: center;
   align-items: center;
+  font-family: "SF Mono", SFMono-Regular, ui-monospace, Menlo, Monaco, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace;
   font-size: 0.75rem;
+  line-height: 1.2;
   color: var(--muted);
 }
 
@@ -647,7 +657,7 @@ a {
   }
 
   .terminal-body {
-    padding: 0.75rem;
+    padding: 0.75rem 0.75rem 0.4rem;
     min-width: 0;
     width: 100%;
   }
