@@ -62,7 +62,7 @@
       "  float pattern = base * 0.45 + crest * shimmer * 0.85;",
       "",
       "  float side = smoothstep(0.45, 1.55, abs(q.x));",
-      "  float alpha = pattern * 0.115 * side;",
+      "  float alpha = pattern * 0.205 * side;",
       "",
       "  gl_FragColor = vec4(vec3(alpha), alpha);",
       "}"
