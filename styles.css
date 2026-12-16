@@ -494,6 +494,113 @@ h1 {
   height: auto;
 }
 
+.media-container iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
+.yt-embed {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--bg-light);
+}
+
+.yt-facade {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.yt-facade img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.75;
+  transition: opacity 0.15s ease;
+}
+
+.yt-facade:hover img,
+.yt-facade:focus-visible img {
+  opacity: 1;
+}
+
+.yt-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--text);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.85);
+  color: var(--text);
+  font-size: 0.9rem;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.yt-facade:hover .yt-play,
+.yt-facade:focus-visible .yt-play {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.collapsible-item > summary.prompt-line {
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.collapsible-item > summary.prompt-line::-webkit-details-marker {
+  display: none;
+}
+
+.collapse-indicator {
+  margin-left: auto;
+  color: var(--text-bright);
+  font-size: 0.85rem;
+  display: inline-block;
+  -webkit-animation: blink 1s step-end infinite;
+  animation: blink 1s step-end infinite;
+  will-change: opacity;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+}
+
+.collapse-indicator::after {
+  content: "[ + expand ]";
+}
+
+.collapsible-item[open] .collapse-indicator {
+  -webkit-animation: none;
+  animation: none;
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+.collapsible-item[open] .collapse-indicator::after {
+  content: "[ - collapse ]";
+}
+
+.collapsible-item > summary.prompt-line:hover .collapse-indicator,
+.collapsible-item > summary.prompt-line:focus-visible .collapse-indicator {
+  -webkit-animation: none;
+  animation: none;
+  opacity: 1;
+  text-decoration: underline;
+}
+
 .media-placeholder {
   aspect-ratio: 16 / 9;
   display: flex;

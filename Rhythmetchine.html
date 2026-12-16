@@ -31,8 +31,10 @@
           <header class="subpage-header">
             <div class="project-header">
               <h1>Rhythmetchine</h1>
+              <p>A new interface for step sequencers derived from the Etch-A-Sketch to constrain its controls to an expressive two-dimensional grid where user samples are drawn in as dots, lines, shapes and patterns.
+                Rhythmetchine is intuitively designed and allows for personal styles of playing to be developed for performance settings.
+              </p>
               <div class="project-tags">
-                <span>[tag-1]</span>
                 <span>[2026]</span>
               </div>
             </div>
@@ -48,20 +50,25 @@
             </div>
             <div class="output">
               <div class="project-header">
-                <h3>Context</h3>
+                <h2>Context</h2>
               </div>
               <div class="subsection">
-                <h4>// Background</h4>
-                <p>Placeholder: describe the background, motivation, and musical or technical context behind Rhythmetchine.</p>
+                <h3>//Background</h3>
+                <p>With the objective of developing a new interface for musical expression as a part of the Interactive Digital Multimedia Techniques module on the Sound &amp; Music Computing MSc at Queen Mary University of London, and as is evident from previous work, the motivation for this project was to work in an unfamiliar area with new technology. The idea came from a combination of areas of interest, mainly wanting to explore rhythm and percussive 
+                electronic instruments, graphics-based music interface design, and admittedly a personal bias against traditional hardware sequencer interfaces</p>
               </div>
               <div class="subsection">
-                <h4>// Problem Space</h4>
-                <p>Placeholder: outline the creative or engineering problem this project addresses.</p>
+                <h4>//Context</h4>
+                <p>However in collating relevant research to anchor this project, an entire field around sequencer interaction paradigms and the design of sequencer interfaces not only proved useful to narrow the direction of this project,
+                  but also helped to inform decisions made in designing and implementing the Rhythmetchine system. Popular methods for exploring the interaction with sequencers, unpredictability and "on the fly" shifts to complex rhythmic patterns present themselves with a tradeoff,
+                where intensified variation, irregularity and complexity often come at the expense of a high degree of agency for the performer. The methods used for sequencers of the aforementioned type usually employ some form of autonomous or automated pattern generation such as Algorithmic Composition or Machine Learning and Neural Network based interfaces. 
+              This also forces projects of that nature into the incredibly nuanced landscape that is working with Artificial Intelligence in Music (which personally I enjoy as way to create rich timbres). 
+             Further research in the area points to interface design, structuring interaction with the performer , ultimately pushing for change in the workflow, whilst preserving more traditional aspects of sequencers inner logic</p>
+             <p>For this project and influenced by personal workflow preferences, the preservation of performer agency in combination with developing a drastically alternative sequencer interface set the project in motion</p>
               </div>
               <div class="media-grid">
                 <div class="media-container">
-                  <!-- Replace with: <img src="public/your-image.webp" alt="Rhythmetchine context" /> -->
-                  <div class="media-placeholder">[ image placeholder — context ]</div>
+                  <img src="public/R1.webp" alt="Rhythmetchine during performance" />
                 </div>
               </div>
             </div>
@@ -77,15 +84,16 @@
                 <h3>Aims &amp; Objectives</h3>
               </div>
               <div class="subsection">
-                <h4>// Primary Aims</h4>
-                <p>Placeholder: state the overarching goals of Rhythmetchine.</p>
+                <h4>//Aims</h4>
+                <p>Rework the sequencer interface to streamline composition and performance workflow ensuring the performer as the sole agent of interaction.</p>
+                <p>Integrate bi-directional, multi-modal parameter mapping to support mental abstractions and enhance the performer's expressive capabilities.</p>
               </div>
               <div class="subsection">
-                <h4>// Key Objectives</h4>
+                <h4>//Objectives</h4>
                 <ul>
-                  <li>Objective 1 — placeholder</li>
-                  <li>Objective 2 — placeholder</li>
-                  <li>Objective 3 — placeholder</li>
+                  <li>Objective 1: Develop a new sequencer interface for spontaneous generation and manipulation of rhythms</li>
+                  <li>Objective 2: Develop highly-structured logic with explicit rules and no unpredictable behaviour in the system</li>
+                  <li>Objective 3: Leave room for flexible timbre input from performer to performer</li>
                 </ul>
               </div>
             </div>
@@ -98,28 +106,72 @@
             </div>
             <div class="output">
               <div class="project-header">
-                <h3>Design &amp; Development</h3>
+                <h2>Design &amp; Development</h2>
               </div>
               <div class="subsection">
-                <h4>// Architecture &amp; System Design</h4>
-                <p>Placeholder: explain the hardware/software architecture, signal flow, or interaction design.</p>
+                <h3>//Physical frame &amp; components</h3>
+                 <div class="media-grid">
+                <div class="media-container">            
+                  <img src="public/R2.webp" alt="Rhythmetchine frame design" />
+                </div>
+                <div class="media-container">
+                  <img src="public/R3.webp" alt="Rhythmetchine software prototyping" />
+                </div>
               </div>
-              <div class="subsection">
-                <h4>// Implementation &amp; Iteration</h4>
-                <p>Placeholder: detail the build process, tools/frameworks used, and key technical challenges.</p>
+                <p>The systems enclosure pays homage to the Etch-A-Sketch, with familiar X and Y knobs drawing on a digital LED Matrix and the inclusion of two rotary encoders for sample and effect
+                  selection plus a Trill touch sensor wedged in the middle for additional expressive control. In the spirit of DIY electronics the entire system is designed to have easily replaceable parts with nothing being glued down other than the frame.
+                 The panel sits on a set of recessed shelved inside the frame and screw-on feet overlap the shelves to keep the panel from falling out. A header hub is the central link for peripheral sensors to connect to the Bela Gem Stereo which is mounted in the frame, this hub 
+                keeps the insides organized. That covers the audio processing side of the equation, an ESP32 connected to the Bela over UART, the ESP32 sits on a custom adapter board that plugs directly into the HUB75 panels 16-pin connector, though the ESP32 is detachable from the board and replaceable. Panel mount
+              connectors for the two controllers and the panels power supply, and the stereo audio output were added to the frame to make the system as "plug-and-play" as possible.</p>
               </div>
               <div class="media-grid">
                 <div class="media-container">
-                  <!-- Replace with: <img src="public/your-diagram.webp" alt="Rhythmetchine design" /> -->
-                  <div class="media-placeholder">[ image placeholder — design / prototype ]</div>
+                  <img src="public/R4.webp" alt="Rhythmetchine during performance" />
                 </div>
-                <div class="media-container">
-                  <!-- Replace with: <video controls preload="metadata" src="public/your-demo.mp4"></video> -->
-                  <div class="media-placeholder">[ video placeholder — demo / walkthrough ]</div>
-                </div>
+              </div>
+              <div class="subsection">
+                <h3>//Implementation &amp; Iteration</h3>
+                <p>Evaluating a prototype on a breadboard without a working frame was challenging as it was impossible to get an actual feel for how drawing on the system would have felt in practice. For that reason the software development only began once a satisfactory enclosure with sufficient I/O was achieved.
+                  The software development lifecycle began with a minimum viable product which included X/Y controls on the grid, as step index and velocity inputs with a single encoder to cycle through user-samples. From that point successive features were added and continuously built upon,
+                   starting with a more expressive grid, which took the form on variable note lengths along the Y-axis, including a note offset from the potentiometers floating point values as a way to automatically humanize a sequence. The addition of expressive controls via the trill and a second
+                    encoder to select from effects such as playhead controls (mimicking a jog wheel), reverb, panning and volume were all added at different stages upon realizing the potential for performances.
+                </p>
               </div>
             </div>
           </article>
+
+          <article class="project-item">
+            <details class="collapsible-item">
+              <summary class="prompt-line">
+                <span class="prompt">$</span>
+                <span class="cmd">Rhythmetchine/performance_videos/</span>
+                <span class="collapse-indicator"></span>
+              </summary>
+              <div class="output">
+                <div class="project-header">
+                  <h2>Performance Videos</h2>
+                </div>
+                <div class="media-grid">
+                  <div class="media-container">
+                    <div class="yt-embed" data-youtube="https://www.youtube.com/watch?v=7apYELRCakA" data-title="Rhythmetchine group performance">
+                      <button type="button" class="yt-facade" aria-label="Rhythmetchine group performance">
+                        <span class="yt-play">[ &#9654; play video ]</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="media-container">
+                    <div class="yt-embed" data-youtube="https://www.youtube.com/watch?v=vZGbr0tMd04" data-title="Rehearsal tape">
+                      <button type="button" class="yt-facade" aria-label="Rehearsal tape">
+                        <span class="yt-play">[ &#9654; play video ]</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <p>A very special shout out to Nadya and Hugo, for making this project all the more fun, we would make a great band (can of worms will happen).</p>
+              </div>
+            </details>
+          </article>
+        </div>
 
           <article class="project-item">
             <div class="prompt-line">
@@ -128,34 +180,78 @@
             </div>
             <div class="output">
               <div class="project-header">
-                <h3>Reflection</h3>
+                <h2>Reflection</h2>
               </div>
               <div class="subsection">
-                <h4>// Outcomes &amp; Evaluation</h4>
-                <p>Placeholder: summarize what worked well, how the system performed, and feedback received.</p>
-              </div>
-              <div class="subsection">
-                <h4>// Future Work</h4>
-                <p>Placeholder: note next steps, improvements, or directions for future iterations.</p>
-              </div>
-              <div class="media-grid">
+                <h3>//Outcomes &amp; Evaluation</h3>
+                <p>Upon completing the project and out of pure curiosity several opinions were gathered from peers with little introduction to the machine other than telling them that its an Etch-A-Sketch sequencer. Immediate reaction were to interact with the knobs, the responsive
+                  visuals on the panel would ensue with awe and curiosity, where most users decided to explore further, clicking switches and eventually laying down some patterns. It was also interesting to see how different approaches
+                   to interacting with the minimal interface across peers was engrained from the beginning due to previous experience with sequencers or even Etch-A-Sketches. For reference the following video demonstrates the projects capabilities:
+                </p>
+                <div class="media-grid">
                 <div class="media-container">
-                  <!-- Replace with: <video controls preload="metadata" src="public/your-final-demo.mp4"></video> -->
-                  <div class="media-placeholder">[ video placeholder — final performance / test ]</div>
+                  <div class="yt-embed" data-youtube="https://www.youtube.com/watch?v=j7nfIx9x9rE" data-title="Rhythmetchine demo">
+                    <button type="button" class="yt-facade" aria-label="Play Rhythmetchine demo video">
+                      <span class="yt-play">[ &#9654; play video ]</span>
+                    </button>
+                  </div>
                 </div>
+              </div>
+              <p>A drawback of the system that became apparent was that the highly constrained interface, while intuitive, required investing time to develop proficiency and truly have the machine stand on its own as a creative tool and instrument. 
+                Cramping the interface controls into a tight space also made it relatively easy to make mistakes while performing, especially with accidental taps on the touch bar at times muting tracks or advancing the playhead to an undesired position.
+              </p>
+              </div>
+              <div class="subsection">
+                <h3>//Future Work</h3>
+                <p>
+                  The heavy emphasis on the DIY aspect of this project opens the door for all kinds of future expansions, the most interesting would be to see how the system changes from user to user by open-sourcing the "firmware". If theres one thing that was clear from this project,
+                  is that it is fun to use, one could imagine several rhythmetchines running simultaneously with different software modifications, the interface opens itself up to interpretation for many possibilites such as a sampler or a tracker, or something like an omnichord. 
+                  The idea of live manipulation of sequences felt a bit underexplored in the scope of this project, a chance to explore punch-in effects for drum fills would only benefit the expressivity of Rhythmetchine as an isntrument.        
+                </p>
+                <p>Try checking back in a year and see how the project has evolved :D </p>
               </div>
             </div>
           </article>
-        </div>
 
         <div class="terminal-footer">
-          <p>&copy; <span id="year"></span> Nicolas Arellano</p>
+          <p>&copy; <span id="year"></span> Nicolás Arellano</p>
         </div>
       </div>
     </div>
 
     <script>
       document.getElementById("year").textContent = new Date().getFullYear();
+
+      function extractYouTubeId(input) {
+        if (!input || input === "VIDEO_ID") return null;
+        const match = input.trim().match(
+          /(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})|^([A-Za-z0-9_-]{11})$/
+        );
+        return match ? (match[1] || match[2]) : null;
+      }
+
+      document.querySelectorAll(".yt-embed").forEach((container) => {
+        const videoId = extractYouTubeId(container.dataset.youtube);
+        const button = container.querySelector(".yt-facade");
+        if (!videoId || !button) return;
+
+        const title = container.dataset.title || "YouTube video";
+        const thumb = document.createElement("img");
+        thumb.src = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+        thumb.alt = title;
+        thumb.loading = "lazy";
+        button.prepend(thumb);
+
+        button.addEventListener("click", () => {
+          const iframe = document.createElement("iframe");
+          iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`;
+          iframe.title = title;
+          iframe.allow =
+            "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+          iframe.allowFullscreen = true;
+          container.replaceChildren(iframe);
+        });
+      });
     </script>
     <script src="moire.js?v=1"></script>
   </body>
